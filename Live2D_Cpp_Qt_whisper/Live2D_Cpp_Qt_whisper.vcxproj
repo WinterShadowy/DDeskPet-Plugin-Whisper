@@ -1,0 +1,158 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{DF2BD30C-49C7-45A1-A287-4EF3F855A867}</ProjectGuid>
+    <Keyword>QtVS_v304</Keyword>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">10.0</WindowsTargetPlatformVersion>
+    <QtMsBuild Condition="'$(QtMsBuild)'=='' OR !Exists('$(QtMsBuild)\qt.targets')">$(MSBuildProjectDirectory)\QtMsBuild</QtMsBuild>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt_defaults.props')">
+    <Import Project="$(QtMsBuild)\qt_defaults.props" />
+  </ImportGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="QtSettings">
+    <QtInstall>6.8.0_msvc2022_64</QtInstall>
+    <QtModules>core;gui;network;widgets;opengl;multimedia;multimediawidgets</QtModules>
+    <QtBuildConfig>debug</QtBuildConfig>
+  </PropertyGroup>
+  <Target Name="QtMsBuildNotFound" BeforeTargets="CustomBuild;ClCompile" Condition="!Exists('$(QtMsBuild)\qt.targets') or !Exists('$(QtMsBuild)\qt.props')">
+    <Message Importance="High" Text="QtMsBuild: could not locate qt.targets, qt.props; project may not build correctly." />
+  </Target>
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <OutDir>..\..\x64\WhisperDebug</OutDir>
+    <TargetName>whisper</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>..\..\App\user\plugins\WhisperPlus\WhisperRelease</OutDir>
+  </PropertyGroup>
+  <PropertyGroup Label="QtSettings" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <QtModules>core;network;widgets;opengl;multimedia;multimediawidgets;websockets</QtModules>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalIncludeDirectories>..\..\Thirdparty\QHotkey\QHotkey;.\Whisper\include;.\Whisper\include\ggml\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <AdditionalLibraryDirectories>.\Whisper\bin\Debug;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>whisper.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>.\sherpa-onnx-v1.12.15-win-x64-shared\include\sherpa-onnx\c-api;.\sherpa-onnx-v1.12.15-win-x64-shared\include;.\Whisper\Release\include;.\Whisper\Release\include\ggml\include;..\..\Live2D_Cpp_Qt\Thirdparty\QHotkey\QHotkey;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <AdditionalLibraryDirectories>.\Whisper\Release\lib;.\sherpa-onnx-v1.12.15-win-x64-shared\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>whisper.lib;ggml.lib;ggml-base.lib;cargs.lib;sherpa-onnx-c-api.lib;sherpa-onnx-cxx-api.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <SubSystem>Windows</SubSystem>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\Live2D_Cpp_Qt\Thirdparty\QHotkey\QHotkey\qhotkey.cpp" />
+    <ClCompile Include="..\..\Live2D_Cpp_Qt\Thirdparty\QHotkey\QHotkey\qhotkey_win.cpp" />
+    <ClCompile Include="Client.cpp" />
+    <ClCompile Include="ColorPaletteCategoryWidget.cpp" />
+    <ClCompile Include="ConfigManager.cpp" />
+    <ClCompile Include="CPUSelectorWidget.cpp" />
+    <ClCompile Include="GPTSoVITSDebugWidget.cpp" />
+    <ClCompile Include="GPUSelectorWidget.cpp" />
+    <ClCompile Include="IconSelectorWidget.cpp" />
+    <ClCompile Include="ModelSelectorWidget.cpp" />
+    <ClCompile Include="OperationWindowWidget.cpp" />
+    <ClCompile Include="QAppGPT_SoVITS.cpp" />
+    <ClCompile Include="QAppOnnx.cpp" />
+    <ClCompile Include="RequestSelectorWidget.cpp" />
+    <ClCompile Include="TCPGateway.cpp" />
+    <ClCompile Include="TTSModelWidget.cpp" />
+    <ClCompile Include="VTabWidget.cpp" />
+    <ClCompile Include="QAppRecorder.cpp" />
+    <ClCompile Include="QAppWhisper.cpp" />
+    <ClCompile Include="WidgetObjectNameList.cpp" />
+    <QtRcc Include="Live2D_Cpp_Qt_whisper.qrc" />
+    <QtUic Include="Live2D_Cpp_Qt_whisper.ui" />
+    <QtMoc Include="Live2D_Cpp_Qt_whisper.h" />
+    <ClCompile Include="Live2D_Cpp_Qt_whisper.cpp" />
+    <ClCompile Include="main.cpp">
+      <DynamicSource Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">input</DynamicSource>
+      <QtMocFileName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">%(Filename).moc</QtMocFileName>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="Client.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="QAppRecorder.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="ColorPaletteCategoryWidget.h" />
+    <QtMoc Include="..\..\Live2D_Cpp_Qt\Thirdparty\QHotkey\QHotkey\qhotkey.h" />
+    <QtMoc Include="..\..\Live2D_Cpp_Qt\Thirdparty\QHotkey\QHotkey\qhotkey_p.h" />
+    <ClInclude Include="ConfigManager.h" />
+    <QtMoc Include="VTabWidget.h" />
+    <QtMoc Include="OperationWindowWidget.h" />
+    <QtMoc Include="ModelSelectorWidget.h" />
+    <QtMoc Include="IconSelectorWidget.h" />
+    <QtMoc Include="CPUSelectorWidget.h" />
+    <QtMoc Include="GPUSelectorWidget.h" />
+    <QtMoc Include="GPTSoVITSDebugWidget.h" />
+    <ClInclude Include="ConvenientTool.hpp" />
+    <ClInclude Include="QAppDefine.h" />
+    <QtMoc Include="QAppGPT_SoVITS.h" />
+    <ClInclude Include="QAppOnnx.h" />
+    <ClInclude Include="QAppTTS.h" />
+    <ClInclude Include="QAppWhisper.h" />
+    <QtMoc Include="TCPGateway.h" />
+    <QtMoc Include="RequestSelectorWidget.h" />
+    <QtMoc Include="TTSModelWidget.h" />
+    <ClInclude Include="WidgetObjectNameList.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">
+    <Import Project="$(QtMsBuild)\qt.targets" />
+  </ImportGroup>
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
